@@ -31,7 +31,7 @@ embed-resources: true
 
 ```{r echo=FALSE, results='asis'}
 
-df_work <- data.frame(
+df_work = data.frame(
   title = c(
     "Research engineer",
     "Assistant engineer",
@@ -156,6 +156,7 @@ for (i in 1:nrow(df_skill)) {
 ### Operating systems
 
 ```{r echo=FALSE, results="asis"}
+
 df_skill = data.frame(
   lang = c(
     "Windows",
@@ -183,6 +184,7 @@ for (i in 1:nrow(df_skill)) {
 ### Software & Tools
 
 ```{r echo=FALSE, results="asis"}
+
 df_skill = data.frame(
   lang = c(
     "RStudio",
@@ -222,6 +224,7 @@ for (i in 1:nrow(df_skill)) {
 ### Languages
 
 ```{r echo=FALSE, results="asis"}
+
 df_skill = data.frame(
   lang = c(
     "French",
@@ -251,6 +254,7 @@ for (i in 1:nrow(df_skill)) {
 ## > Certifications & Training
 
 ```{r echo=FALSE, results='asis'}
+
 df_cert = data.frame(
   title = c(
     "Artificial Intelligence for Ecologists: A Toolkit (training)",
@@ -285,6 +289,7 @@ for (i in 1:nrow(df_cert)) {
 ## > Achievements, honours and awards
 
 ```{r echo=FALSE, results='asis'}
+
 df_acha = data.frame(
   title = c(
     "3-years grant for funding a thesis"
@@ -304,12 +309,14 @@ for (i in 1:nrow(df_acha)) {
       "{{< fa pen-nib >}} &nbsp;", df_acha$structure[i], "\n\n", sep = "")
   cat(":::\n\n", ifelse(i < nrow(df_acha), "&nbsp;\n\n", ""))
 }
+
 ```
 
 
 ## > Conferences and presentations
 
 ```{r echo=FALSE, results='asis'}
+
 df_conf = data.frame(
   type = c(
     "poster",
@@ -384,7 +391,7 @@ for (i in 1:nrow(df_prev)) {
 ```{r echo=FALSE, results='asis'}
 data = data.frame(
   title = c(
-    "[PREPRINT] Cheating and imperfect vaccines as drivers of bacterial evolution",
+    "Cheating and imperfect vaccines as drivers of bacterial evolution",
     "Comparing frequentist and Bayesian methods to identify drivers of pathogen strain invasion: A temporal case study of pertussis in the United States",
     "Etude sur la compétition intra-spécifique entre souches bactérienne dans le contexte de la vaccination de masse : approches théorique et statistique",
     "Impact de la vaccination sur l'évolution de *Bordetella pertussis*",
@@ -425,17 +432,19 @@ data = data.frame(
     "https://doi.org/10.1051/medsci/2023219", 
     "https://doi.org/10.1051/medsci/2023219"
   ),
-  isopen = c(
-    TRUE,
-    TRUE,
-    TRUE,
-    TRUE,
-    TRUE
-  )
+  is_open = c(TRUE, TRUE, TRUE, TRUE, TRUE),
+  is_preprint = c(TRUE, FALSE, FALSE, FALSE, FALSE),
+  has_corr = c(FALSE, TRUE, FALSE, FALSE, FALSE),
+  link_corr = c(NA, "https://doi.org/10.1016/j.idm.2026.11.007", NA, NA, NA)
 )
 
 for (i in 1:nrow(data)) {
-  cat(paste0(ifelse(isTRUE(data$isopen[i]), "{{< ai open-access color=#f6830a >}} &nbsp; ", ""), data$title[i]), "\n\n")
+  cat(paste0(
+    ifelse(data$is_open[i], "{{< ai open-access color=#f6830a >}} ", ""), 
+    ifelse(data$is_preprint[i], "_[PREPRINT]_ ", ""), 
+    data$title[i]),
+    "\n\n"
+  )
   cat("::: {style='font-size: 80%; font-family: monospace;'}\n\n")
   cat("{{< fa people-group >}} &nbsp; ", data$authors[i], "\n\n")
   cat("{{< fa calendar-days >}} &nbsp; ", data$year[i], paste0(rep("&nbsp;", 20), collapse = ""),
@@ -446,6 +455,7 @@ for (i in 1:nrow(data)) {
   } else if(grepl("hal.science", data$link[i])) {
     cat("{{< ai hal>}} &nbsp; [", gsub("(.*)hal.science/", "", data$link[i]), "](", data$link[i], ")", sep = "")
   }
+  if (data$has_corr[i]) cat(" [[Corrigendum]](", data$link_corr[i], ")", sep = "")
   cat("\n\n:::\n\n &nbsp;\n\n")
 }
 
